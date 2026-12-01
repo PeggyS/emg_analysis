@@ -32,6 +32,8 @@ MVC analysis: mvc.mlapp
 	todo:
 		- 
 		- add deletion and addition of mvc patches
+			- changes to mvc.mlapp - rename UIAxes with muscle number
+						 emg_analysis_draw_emg_data.m - change drawing of lines in axes
 		
 
 Co-contraction analysis: cocontraction.mlapp
