@@ -27,6 +27,7 @@ MVC analysis: mvc.mlapp
 		- when Save MVCs button is clicked the resting emg files are also saved: .../analysis/emg/<subject>/<session>/<muscle>_resting_emg.txt
 
 	update 2023-04-19: add reading in and display of previous resting emg info
+	update 2026-12-01: change to reading in inv & uninv biceps & triceps for myopro (uemp) study
 	
 	todo:
 		- 

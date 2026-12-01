@@ -16,37 +16,42 @@ if ~isempty(h_lines)
 end
 
 % find the bicep & tricep channel indices
-bicep_ind = find_channel_index(app.emg_data, 'bicep');
+% these are the channel names used for myopro (uemp) study
+bicep_ind = find_channel_index(app.emg_data, 'inv_biceps');
 if ~isempty(bicep_ind)
-	line(app.UIAxes_bicep, app.emg_data.time, app.emg_data.data_hp_filt(bicep_ind,:), ...
+	line(app.UIAxes_muscle1, app.emg_data.time, app.emg_data.data_hp_filt(bicep_ind,:), ...
 		'Tag', 'line_bicep_hp_filt', 'Color', [0 0.4470 0.7410 0.25])
-	line(app.UIAxes_bicep, app.emg_data.time, app.emg_data.linear_envelope(bicep_ind,:), ...
+	line(app.UIAxes_muscle1, app.emg_data.time, app.emg_data.linear_envelope(bicep_ind,:), ...
 		'Tag', 'line_bicep_envelope', 'Color', [0 0 0], 'LineWidth', 2, 'Visible', 'on')
+	ylabel(app.UIAxes_muscle1, strrep(app.emg_data.chanlocs(bicep_ind).labels, '_', ' '))
 end
-tricep_ind = find_channel_index(app.emg_data, 'tricep');
+tricep_ind = find_channel_index(app.emg_data, 'inv_triceps');
 if ~isempty(tricep_ind)
-	line(app.UIAxes_tricep, app.emg_data.time, app.emg_data.data_hp_filt(tricep_ind,:), ...
+	line(app.UIAxes_muscle2, app.emg_data.time, app.emg_data.data_hp_filt(tricep_ind,:), ...
 		'Tag', 'line_tricep_hp_filt', 'Color', [0 0.4470 0.7410 0.25])
-	line(app.UIAxes_tricep, app.emg_data.time, app.emg_data.linear_envelope(tricep_ind,:), ...
+	line(app.UIAxes_muscle2, app.emg_data.time, app.emg_data.linear_envelope(tricep_ind,:), ...
 		'Tag', 'line_tricep_envelope', 'Color', [0 0 0], 'LineWidth', 2, 'Visible', 'on')
+	ylabel(app.UIAxes_muscle2, strrep(app.emg_data.chanlocs(tricep_ind).labels, '_', ' '))
 end
-% and finger muscles
-fingflex_ind = find_channel_index(app.emg_data, 'fingerflexors');
-if isprop(app, 'UIAxes_fingerflexors')
-	if ~isempty(fingflex_ind)
-		line(app.UIAxes_fingerflexors, app.emg_data.time, app.emg_data.data_hp_filt(fingflex_ind,:), ...
-			'Tag', 'line_fingerflexors_hp_filt', 'Color', [0 0.4470 0.7410 0.25])
-		line(app.UIAxes_fingerflexors, app.emg_data.time, app.emg_data.linear_envelope(fingflex_ind,:), ...
-			'Tag', 'line_fingerflexors_envelope', 'Color', [0 0 0], 'LineWidth', 2, 'Visible', 'on')
+% and uninv muscles
+uninv_biceps_ind = find_channel_index(app.emg_data, 'uninv_biceps');
+if isprop(app, 'UIAxes_muscle3')
+	if ~isempty(uninv_biceps_ind)
+		line(app.UIAxes_muscle3, app.emg_data.time, app.emg_data.data_hp_filt(uninv_biceps_ind,:), ...
+			'Tag', 'line_uninv_biceps_hp_filt', 'Color', [0 0.4470 0.7410 0.25])
+		line(app.UIAxes_muscle3, app.emg_data.time, app.emg_data.linear_envelope(uninv_biceps_ind,:), ...
+			'Tag', 'line_uninv_biceps_envelope', 'Color', [0 0 0], 'LineWidth', 2, 'Visible', 'on')
+		ylabel(app.UIAxes_muscle3, strrep(app.emg_data.chanlocs(uninv_biceps_ind).labels, '_', ' '))
 	end
 end
-fingextens_ind = find_channel_index(app.emg_data, 'fingerextensors');
-if isprop(app, 'UIAxes_fingerextensors')
-	if ~isempty(fingextens_ind)
-		line(app.UIAxes_fingerextensors, app.emg_data.time, app.emg_data.data_hp_filt(fingextens_ind,:), ...
-			'Tag', 'line_fingerextensors_hp_filt', 'Color', [0 0.4470 0.7410 0.25])
-		line(app.UIAxes_fingerextensors, app.emg_data.time, app.emg_data.linear_envelope(fingextens_ind,:), ...
+uninv_triceps_ind = find_channel_index(app.emg_data, 'uninv_triceps');
+if isprop(app, 'UIAxes_muscle4')
+	if ~isempty(uninv_triceps_ind)
+		line(app.UIAxes_muscle4, app.emg_data.time, app.emg_data.data_hp_filt(uninv_triceps_ind,:), ...
+			'Tag', 'line_uninv_triceps_hp_filt', 'Color', [0 0.4470 0.7410 0.25])
+		line(app.UIAxes_muscle4, app.emg_data.time, app.emg_data.linear_envelope(uninv_triceps_ind,:), ...
 			'Tag', 'line_fingerextensors_envelope', 'Color', [0 0 0], 'LineWidth', 2, 'Visible', 'on')
+		ylabel(app.UIAxes_muscle1, strrep(app.emg_data.chanlocs(uninv_triceps_ind).labels, '_', ' '))
 	end
 end
 if cocon_flag == true
