@@ -11,9 +11,14 @@ f_names = fieldnames(app.mvcs);
 if ~isempty(f_names)
 	for m_cnt = 1:length(f_names)
 		muscle = f_names{m_cnt};
-		axes_str = ['UIAxes_' muscle];
+		% find the axes for the muscle
+		h_axes = findobj(app.MVCAnalysisUIFigure, 'Tag', ['axes_' muscle]);
+% 		axes_str = ['UIAxes_' muscle];
+
 		for e_cnt = 1:length(app.mvcs.(muscle).begin_t)
-			emg_analysis_add_patch(app.(axes_str), app.mvcs.(muscle).begin_t(e_cnt), ...
+% 			emg_analysis_add_patch(app.(axes_str), app.mvcs.(muscle).begin_t(e_cnt), ...
+% 				app.mvcs.(muscle).end_t(e_cnt))
+			emg_analysis_add_patch(h_axes, app.mvcs.(muscle).begin_t(e_cnt), ...
 				app.mvcs.(muscle).end_t(e_cnt))
 		end % each patch/event
 	end % each muscle
@@ -33,6 +38,10 @@ else
 					app.emg_data.event(e_cnt).time + 1.0)
 			case 'fingerflexmvc'
 				emg_analysis_add_patch(app.UIAxes_fingerflexors, app.emg_data.event(e_cnt).time, ...
+					app.emg_data.event(e_cnt).time + 1.0)
+			case 'r128'
+				% uemp events to mark approx mvc times
+				emg_analysis_add_patch(app.UIAxes_muscle1, app.emg_data.event(e_cnt).time, ...
 					app.emg_data.event(e_cnt).time + 1.0)
 		end
 	end % each event

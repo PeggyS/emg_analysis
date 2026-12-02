@@ -25,7 +25,7 @@ for m_cnt = 1:length(muscle_names)
 	save_file = fullfile(save_path, [muscle '_mvcs.txt']);
 
 	if exist(save_file, 'file') == 2
-		selected_option = uiconfirm(app.MVCAnalysisUIFigure, [save_file 'already exists. Do you want to overwrite it?'], ...
+		selected_option = uiconfirm(app.MVCAnalysisUIFigure, [save_file ' already exists. Do you want to overwrite it?'], ...
 			'Confirm Save', 'Options', {'Yes','No'});
 		if contains(selected_option, 'Yes')
 			% write the file

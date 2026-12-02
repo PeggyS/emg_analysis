@@ -24,7 +24,7 @@ h_patch = patch(h_axes, 'XData', [x_min x_min x_max x_max], ...
 	'YData', [0 y_max y_max 0], ...
 	'FaceColor', color, ...
 	'FaceAlpha', 0.25, ...
-	'Tag', ['patch_' lower(h_axes.YLabel.String) '_' type]);
+	'Tag', ['patch_' strrep(lower(h_axes.YLabel.String), ' ', '_') '_' type]);
 
 % data tip to show the mean emg value in the patch - FIXME
 datatip(h_patch, 'Location', 'southeast');
@@ -36,5 +36,9 @@ h_patch.DataTipTemplate.DataTipRows(end+1) = dt_row;
 
 % make it draggable
 draggable(h_patch, 'h', @end_patch_move_callback);
+
+% add context menu
+h_patch.ContextMenu = definePatchCM(h_axes.Parent, h_patch);
+
 return
 end

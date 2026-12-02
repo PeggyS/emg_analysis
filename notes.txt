@@ -28,12 +28,12 @@ MVC analysis: mvc.mlapp
 
 	update 2023-04-19: add reading in and display of previous resting emg info
 	update 2026-12-01: change to reading in inv & uninv biceps & triceps for myopro (uemp) study
-		- changes to mvc.mlapp - rename UIAxes with muscle number
+		- changes to mvc.mlapp - rename UIAxes with muscle number - tag has muscle name
 		- emg_analysis_draw_emg_data.m - change drawing of lines in axes
+		- emg_analysis_add_patch.m - add context menu to delete the patch (definePatchCM.m)
 	
 	todo:
 		- 
-		- add deletion and addition of mvc patches
 			
 		
 

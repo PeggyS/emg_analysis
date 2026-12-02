@@ -13,6 +13,9 @@ if contains(save_loc, [filesep 'data' filesep], 'IgnoreCase', true)
 	save_loc = strrep(lower(save_loc), [filesep 'data' filesep], [filesep 'analysis' filesep]);
 	% replace 'emg-nirs-eeg' with 'emg'
 	save_loc = strrep(save_loc, 'emg-nirs-eeg', 'emg');
+	% remove brainvision
+	save_loc = strrep(lower(save_loc), [filesep 'brainvision'], filesep);
+	
 	% ask to create the folder if it doesn't exist
 	if ~exist(save_loc, 'dir') 
 		if create == true

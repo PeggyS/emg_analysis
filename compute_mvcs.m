@@ -1,7 +1,7 @@
 function compute_mvcs(app)
 
-patch_tag_list = {'patch_bicep_mvc', 'patch_tricep_mvc', ...
-	'patch_fingerflexors_mvc', 'patch_fingerextensors_mvc'};
+patch_tag_list = {'patch_inv_biceps_mvc', 'patch_inv_triceps_mvc', ...
+	'patch_uninv_biceps_mvc', 'patch_uninv_triceps_mvc'};
 for p_cnt = 1:length(patch_tag_list)
 	patch_tag = patch_tag_list{p_cnt};
 	% find the mvc patches
