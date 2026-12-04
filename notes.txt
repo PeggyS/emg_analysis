@@ -31,9 +31,10 @@ MVC analysis: mvc.mlapp
 		- changes to mvc.mlapp - rename UIAxes with muscle number - tag has muscle name
 		- emg_analysis_draw_emg_data.m - change drawing of lines in axes
 		- emg_analysis_add_patch.m - add context menu to delete the patch (definePatchCM.m)
+		- mvc values are saved in a txt file
 	
 	todo:
-		- 
+		- add normalization method (cmap or mvc) to review_emg app and to database
 			
 		
 
